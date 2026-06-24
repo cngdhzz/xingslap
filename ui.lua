@@ -1,6 +1,5 @@
 local Players = game:GetService("Players")
 local Player = Players.LocalPlayer
-local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 if Player.PlayerGui:FindFirstChild("MasterUI") then
@@ -13,8 +12,8 @@ ScreenGui.ResetOnSpawn = false
 ScreenGui.Parent = Player:WaitForChild("PlayerGui")
 
 local MainFrame = Instance.new("Frame")
-MainFrame.Size = UDim2.new(0, 480, 0, 200)
-MainFrame.Position = UDim2.new(0.5, -240, 0.5, -100)
+MainFrame.Size = UDim2.new(0, 520, 0, 340)
+MainFrame.Position = UDim2.new(0.5, -260, 0.5, -170)
 MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
 MainFrame.BackgroundTransparency = 0.1
 MainFrame.BorderSizePixel = 0
@@ -39,7 +38,7 @@ local TitleLabel = Instance.new("TextLabel")
 TitleLabel.Size = UDim2.new(0.6, 0, 1, 0)
 TitleLabel.Position = UDim2.new(0, 15, 0, 0)
 TitleLabel.BackgroundTransparency = 1
-TitleLabel.Text = "⚡ 大师"
+TitleLabel.Text = "大师"
 TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
 TitleLabel.Font = Enum.Font.GothamBold
 TitleLabel.TextSize = 20
@@ -77,8 +76,8 @@ end
 
 local isMinimized = false
 local animating = false
-local originalSize = UDim2.new(0, 480, 0, 200)
-local minimizedSize = UDim2.new(0, 480, 0, 40)
+local originalSize = UDim2.new(0, 520, 0, 340)
+local minimizedSize = UDim2.new(0, 520, 0, 40)
 
 local function toggleMinimize()
     if animating then return end
@@ -91,7 +90,7 @@ local function toggleMinimize()
     animating = false
 end
 
-local closeBtn = createWindowButton("✕", -40, function()
+local closeBtn = createWindowButton("X", -40, function()
     ScreenGui:Destroy()
 end)
 local minBtn = createWindowButton("—", -72, toggleMinimize)
@@ -118,172 +117,58 @@ game:GetService("UserInputService").InputChanged:Connect(function(Input)
     end
 end)
 
+local Body = Instance.new("Frame")
+Body.Size = UDim2.new(1, 0, 1, -40)
+Body.Position = UDim2.new(0, 0, 0, 40)
+Body.BackgroundTransparency = 1
+Body.Parent = MainFrame
+
+local Sidebar = Instance.new("Frame")
+Sidebar.Size = UDim2.new(0.25, 0, 1, 0)
+Sidebar.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+Sidebar.BackgroundTransparency = 0.3
+Sidebar.BorderSizePixel = 0
+Sidebar.Parent = Body
+
+local SidebarCorner = Instance.new("UICorner")
+SidebarCorner.CornerRadius = UDim.new(0, 0)
+SidebarCorner.Parent = Sidebar
+
+local CategoryButton = Instance.new("TextButton")
+CategoryButton.Size = UDim2.new(0.9, 0, 0, 36)
+CategoryButton.Position = UDim2.new(0.05, 0, 0.05, 0)
+CategoryButton.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+CategoryButton.BackgroundTransparency = 0.3
+CategoryButton.Text = "公告"
+CategoryButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CategoryButton.TextSize = 18
+CategoryButton.Font = Enum.Font.GothamBold
+CategoryButton.BorderSizePixel = 0
+CategoryButton.Parent = Sidebar
+
+local CategoryCorner = Instance.new("UICorner")
+CategoryCorner.CornerRadius = UDim.new(0, 8)
+CategoryCorner.Parent = CategoryButton
+
+CategoryButton.MouseEnter:Connect(function()
+    CategoryButton.BackgroundTransparency = 0.1
+end)
+CategoryButton.MouseLeave:Connect(function()
+    CategoryButton.BackgroundTransparency = 0.3
+end)
+
 local ContentArea = Instance.new("Frame")
-ContentArea.Size = UDim2.new(1, -20, 1, -60)
-ContentArea.Position = UDim2.new(0, 10, 0, 50)
+ContentArea.Size = UDim2.new(0.75, 0, 1, 0)
+ContentArea.Position = UDim2.new(0.25, 0, 0, 0)
 ContentArea.BackgroundTransparency = 1
-ContentArea.Parent = MainFrame
+ContentArea.Parent = Body
 
-local Card = Instance.new("Frame")
-Card.Size = UDim2.new(1, 0, 0, 40)
-Card.Position = UDim2.new(0, 0, 0, 0)
-Card.BackgroundColor3 = Color3.fromRGB(35, 35, 42)
-Card.BackgroundTransparency = 0.4
-Card.BorderSizePixel = 0
-Card.Parent = ContentArea
-
-local CardCorner = Instance.new("UICorner")
-CardCorner.CornerRadius = UDim.new(0, 8)
-CardCorner.Parent = Card
-
-local Label = Instance.new("TextLabel")
-Label.Size = UDim2.new(0.7, 0, 1, 0)
-Label.Position = UDim2.new(0, 15, 0, 0)
-Label.BackgroundTransparency = 1
-Label.Text = "显示碰撞箱"
-Label.TextColor3 = Color3.fromRGB(230, 230, 240)
-Label.TextXAlignment = Enum.TextXAlignment.Left
-Label.Font = Enum.Font.GothamSans
-Label.TextSize = 17
-Label.Parent = Card
-
-local ToggleBtn = Instance.new("Frame")
-ToggleBtn.Size = UDim2.new(0, 44, 0, 24)
-ToggleBtn.Position = UDim2.new(0.92, -44, 0.5, -12)
-ToggleBtn.BackgroundColor3 = Color3.fromRGB(70, 70, 85)
-ToggleBtn.BorderSizePixel = 0
-ToggleBtn.Parent = Card
-
-local ToggleCorner = Instance.new("UICorner")
-ToggleCorner.CornerRadius = UDim.new(1, 0)
-ToggleCorner.Parent = ToggleBtn
-
-local Dot = Instance.new("Frame")
-Dot.Size = UDim2.new(0, 18, 0, 18)
-Dot.Position = UDim2.new(0, 3, 0.5, -9)
-Dot.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Dot.BorderSizePixel = 0
-Dot.Parent = ToggleBtn
-
-local DotCorner = Instance.new("UICorner")
-DotCorner.CornerRadius = UDim.new(1, 0)
-DotCorner.Parent = Dot
-
-local Enabled = false
-local hitboxObjects = {}
-local hitboxConnection = nil
-local partConnection = nil
-
-local function createHitbox(part)
-    if not part or not part.Parent then return end
-    if hitboxObjects[part] then return end
-    local box = Instance.new("BoxHandleAdornment")
-    box.Size = part.Size
-    box.Adornee = part
-    box.Color3 = Color3.fromRGB(255, 0, 0)
-    box.Transparency = 0.5
-    box.ZIndex = 0
-    box.Parent = part
-    hitboxObjects[part] = box
-end
-
-local function removeHitbox(part)
-    if hitboxObjects[part] then
-        hitboxObjects[part]:Destroy()
-        hitboxObjects[part] = nil
-    end
-end
-
-local function updateHitbox(show)
-    if show then
-        for _, plr in ipairs(Players:GetPlayers()) do
-            if plr ~= Player then
-                local char = plr.Character
-                if char and char.Parent then
-                    for _, part in ipairs(char:GetDescendants()) do
-                        if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
-                            createHitbox(part)
-                        end
-                    end
-                end
-            end
-        end
-        if not hitboxConnection then
-            hitboxConnection = Players.PlayerAdded:Connect(function(plr)
-                plr.CharacterAdded:Connect(function(char)
-                    wait(0.5)
-                    if Enabled then
-                        for _, part in ipairs(char:GetDescendants()) do
-                            if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
-                                createHitbox(part)
-                            end
-                        end
-                    end
-                end)
-            end)
-        end
-        if not partConnection then
-            partConnection = RunService.Heartbeat:Connect(function()
-                if not Enabled then return end
-                for _, plr in ipairs(Players:GetPlayers()) do
-                    if plr ~= Player then
-                        local char = plr.Character
-                        if char and char.Parent then
-                            for _, part in ipairs(char:GetDescendants()) do
-                                if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
-                                    if not hitboxObjects[part] then
-                                        createHitbox(part)
-                                    end
-                                end
-                            end
-                        end
-                    end
-                end
-                for part, box in pairs(hitboxObjects) do
-                    if not part.Parent then
-                        box:Destroy()
-                        hitboxObjects[part] = nil
-                    end
-                end
-            end)
-        end
-    else
-        for part, box in pairs(hitboxObjects) do
-            box:Destroy()
-        end
-        hitboxObjects = {}
-        if hitboxConnection then
-            hitboxConnection:Disconnect()
-            hitboxConnection = nil
-        end
-        if partConnection then
-            partConnection:Disconnect()
-            partConnection = nil
-        end
-    end
-end
-
-local function ToggleSwitch()
-    Enabled = not Enabled
-    if Enabled then
-        ToggleBtn.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
-        Dot.Position = UDim2.new(0, 23, 0.5, -9)
-    else
-        ToggleBtn.BackgroundColor3 = Color3.fromRGB(70, 70, 85)
-        Dot.Position = UDim2.new(0, 3, 0.5, -9)
-    end
-    updateHitbox(Enabled)
-end
-
-Card.InputBegan:Connect(function(Input)
-    if Input.UserInputType == Enum.UserInputType.MouseButton1 then
-        ToggleSwitch()
-    end
-end)
-ToggleBtn.InputBegan:Connect(function(Input)
-    if Input.UserInputType == Enum.UserInputType.MouseButton1 then
-        ToggleSwitch()
-    end
-end)
-
-updateHitbox(false)
+local EmptyLabel = Instance.new("TextLabel")
+EmptyLabel.Size = UDim2.new(1, 0, 1, 0)
+EmptyLabel.BackgroundTransparency = 1
+EmptyLabel.Text = "暂无功能"
+EmptyLabel.TextColor3 = Color3.fromRGB(150, 150, 160)
+EmptyLabel.TextSize = 20
+EmptyLabel.Font = Enum.Font.GothamSans
+EmptyLabel.TextYAlignment = Enum.TextYAlignment.Center
+EmptyLabel.Parent = ContentArea
